@@ -1,0 +1,53 @@
+# Entries removed from a target set after merging.
+# A +.suffix exclusion removes the suffix entry and everything under it;
+# an exact exclusion removes only that exact entry. Broad parents such as
+# google.com / microsoft.com are exact-only here so AI subdomains survive.
+ai:
+  - +.bing.com
+  - api.github.com
+  - github.com
+  - +.auth0.com
+  - +.context7.com
+  - +.facebook.com
+  - google.com
+  - microsoft.com
+  - apple.com
+  - +.kimi.com
+  - +.moonshot.cn
+  # broad non-AI endpoints swept in by AI aggregators
+  - +.www.google.com
+  - +.fonts.googleapis.com
+  - +.play.google.com
+  - +.play.googleapis.com
+  - +.accounts.google.com
+  - +.maps.googleapis.com
+  - +.oauth2.googleapis.com
+  - +.oauthaccountmanager.googleapis.com
+  - +.lh3.google.com
+  - +.lh3.googleusercontent.com
+  - +.lh5.googleusercontent.com
+  - +.www.googleapis.com
+  - +.www.google-analytics.com
+  - +.www.googletagmanager.com
+  - +.googleads.g.doubleclick.net
+  - edge.microsoft.com
+  - location.microsoft.com
+  - +.events.data.microsoft.com
+  - api.cloudflare.com
+  - +.challenges.cloudflare.com
+  - static.cloudflareinsights.com
+  - +.sso.amazonaws.com
+  - www.bingapis.com
+direct-cn:
+  # generic TLDs swept in by direct sources; not China-only
+  - +.top
+  - +.wang
+  - +.full
+  - +.smtp
+  - +.shouji
+proxy:
+  - +.gitee.com
+  - +.bilibili.com
+geolocation-not-cn:
+  - +.gitee.com
+fake-ip-filter: []

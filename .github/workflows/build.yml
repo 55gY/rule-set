@@ -1,0 +1,76 @@
+name: build-ruleset
+
+on:
+  schedule:
+    # 01:00 UTC = 09:00 Asia/Shanghai, after upstream daily builds
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-ruleset
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies and mihomo
+        run: |
+          pip install pyyaml
+          python3 - <<'PY'
+          import json, urllib.request, gzip, os, stat
+          req = urllib.request.Request(
+              "https://api.github.com/repos/MetaCubeX/mihomo/releases/latest",
+              headers={"Accept": "application/vnd.github+json",
+                       "Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+          with urllib.request.urlopen(req, timeout=60) as resp:
+              rel = json.load(resp)
+          asset = next(a for a in rel["assets"]
+                       if a["name"].startswith("mihomo-linux-amd64-compatible-")
+                       and a["name"].endswith(".gz"))
+          print("mihomo asset:", asset["name"])
+          with urllib.request.urlopen(asset["browser_download_url"], timeout=300) as resp:
+              data = gzip.decompress(resp.read())
+          with open("mihomo", "wb") as fh:
+              fh.write(data)
+          os.chmod("mihomo", os.stat("mihomo").st_mode | stat.S_IEXEC)
+          PY
+          ./mihomo -v
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Generate rule sets
+        run: python3 scripts/build.py --out dist --mihomo ./mihomo --stats build-stats.json
+
+      - name: Publish to ruleset branch (single commit)
+        run: |
+          cd dist
+          git init -q
+          git checkout -q -b ruleset
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "ruleset: $(date -u +%Y-%m-%d) daily build"
+          git push -q --force \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ruleset
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Summary
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          stats = json.load(open("build-stats.json"))
+          print("## Rule set counts\n")
+          for name, count in stats["counts"].items():
+              print(f"- {name}: {count}")
+          PY

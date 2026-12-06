@@ -1,0 +1,293 @@
+# Upstream sources. Each file is fetched, parsed, merged into the target set,
+# deduplicated and pruned. See README.md for the attribution table.
+# Targets: private, ai, direct-cn, proxy, geolocation-not-cn, fake-ip-filter,
+#          private-ip, cn-ip, proxy-ip, asn-china
+sources:
+  - name: MetaCubeX/meta-rules-dat geosite
+    repo: https://github.com/MetaCubeX/meta-rules-dat
+    license: GPL-3.0
+    base: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/
+    files:
+      private: [private.list]
+      ai:
+        - category-ai-!cn.list
+        - category-ai-chat-!cn.list
+        - anthropic.list
+        - openai.list
+        - google-gemini.list
+        - github-copilot.list
+        - perplexity.list
+        - cursor.list
+        - xai.list
+      direct-cn:
+        - cn.list
+        - geolocation-cn.list
+        - apple-cn.list
+        - apple@cn.list
+        - microsoft@cn.list
+        - google-cn.list
+        - category-games@cn.list
+        - category-games-cn.list
+        - category-cdn-cn.list
+        - category-ai-cn.list
+        - steam@cn.list
+      proxy:
+        - google.list
+        - youtube.list
+        - telegram.list
+        - github.list
+        - microsoft.list
+        - netflix.list
+        - paypal.list
+        - steam.list
+        - category-social-media-!cn.list
+        - category-cryptocurrency.list
+        - category-finance.list
+        - category-ecommerce.list
+        - category-entertainment.list
+        - category-communication.list
+        - category-dev.list
+        - category-forums.list
+        - category-games-!cn.list
+        - category-public-tracker.list
+      geolocation-not-cn:
+        - geolocation-!cn.list
+        - category-anticensorship.list
+
+  - name: MetaCubeX/meta-rules-dat geoip
+    repo: https://github.com/MetaCubeX/meta-rules-dat
+    license: GPL-3.0
+    base: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/
+    files:
+      private-ip: [private.list]
+      cn-ip: [cn.list]
+      proxy-ip: [google.list, telegram.list, netflix.list, facebook.list, twitter.list]
+
+  - name: Loyalsoldier/clash-rules
+    repo: https://github.com/Loyalsoldier/clash-rules
+    license: GPL-3.0
+    base: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/
+    files:
+      private: [private.txt]
+      direct-cn: [direct.txt, apple.txt, icloud.txt, google.txt, applications.txt]
+      geolocation-not-cn: [proxy.txt, gfw.txt, tld-not-cn.txt]
+      private-ip: [lancidr.txt]
+      cn-ip: [cncidr.txt]
+      proxy-ip: [telegramcidr.txt]
+
+  - name: QuixoticHeart/rule-set domain
+    repo: https://github.com/QuixoticHeart/rule-set
+    license: GPL-3.0
+    base: https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/
+    files:
+      private: [private.list]
+      ai: [ai.list]
+      direct-cn:
+        - cn.list
+        - apple-cn.list
+        - microsoft-cn.list
+        - games-cn.list
+        - socialmedia-cn.list
+        - bilibili.list
+        - douyin.list
+        - cdn.list
+      proxy:
+        - proxy.list
+        - socialmedia.list
+        - crypto.list
+        - ecommerce.list
+        - forum.list
+        - games.list
+        - microsoft.list
+        - google.list
+        - youtube.list
+        - netflix.list
+        - disney.list
+        - hbo.list
+        - hulu.list
+        - primevideo.list
+        - spotify.list
+        - tiktok.list
+        - twitch.list
+        - bahamut.list
+        - abema.list
+        - dazn.list
+        - niconico.list
+        - mytvsuper.list
+        - dmm.list
+        - onedrive.list
+        - paypal.list
+        - gits.list
+        - apple-proxy.list
+        - apple-tv.list
+        - iplocation-proxy.list
+      geolocation-not-cn: [gfw.list, tld-proxy.list]
+      fake-ip-filter: [fake-ip-filter.list]
+
+  - name: QuixoticHeart/rule-set ipcidr
+    repo: https://github.com/QuixoticHeart/rule-set
+    license: GPL-3.0
+    base: https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/ipcidr/
+    files:
+      private-ip: [private.list]
+      cn-ip: [cn.list]
+      proxy-ip:
+        - google.list
+        - netflix.list
+        - youtube.list
+        - spotify.list
+        - twitch.list
+        - socialmedia.list
+        - ecommerce.list
+        - games.list
+        - proxy.list
+
+  - name: VPSDance/ai-proxy-rules
+    repo: https://github.com/VPSDance/ai-proxy-rules
+    license: MIT
+    base: https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/
+    files:
+      ai: [global.yaml]
+      direct-cn: [cn.yaml]
+
+  - name: SukkaW/Surge source lists
+    repo: https://github.com/SukkaW/Surge
+    license: AGPL-3.0
+    base: https://raw.githubusercontent.com/SukkaW/Surge/master/Source/
+    files:
+      ai: [non_ip/ai.conf]
+      direct-cn:
+        - domainset/cdn.conf
+        - domainset/download.conf
+        - domainset/game-download.conf
+        - non_ip/domestic.conf
+        - non_ip/apple_cn.conf
+        - non_ip/domestic_cdn.conf
+        - non_ip/direct.conf
+      proxy:
+        - non_ip/global.conf
+        - non_ip/telegram.conf
+        - non_ip/microsoft.conf
+        - non_ip/apple_services.conf
+        - non_ip/gitlab.conf
+      cn-ip: [ip/domestic.conf]
+
+  - name: Aethersailor/Custom_OpenClash_Rules
+    repo: https://github.com/Aethersailor/Custom_OpenClash_Rules
+    license: CC-BY-SA-4.0
+    base: https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/
+    files:
+      direct-cn:
+        - Custom_Direct_Domain.yaml
+        - Steam_CDN_Domain.yaml
+        - Game_Download_CDN_Domain.yaml
+        - IPTVMainland_Domain.list
+      proxy: [Custom_Proxy_Domain.yaml]
+      cn-ip: [Custom_Direct_IP.yaml, Steam_CDN_IP.yaml, Game_Download_CDN_IP.yaml]
+      proxy-ip: [Custom_Proxy_IP.yaml]
+
+  - name: blackmatrix7/ios_rule_script
+    repo: https://github.com/blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    base: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/
+    files:
+      direct-cn: [ChinaMax/ChinaMax.list]
+      proxy: [Global/Global.list]
+      geolocation-not-cn: [Proxy/Proxy.list]
+      cn-ip: [ChinaIPs/ChinaIPs.list]
+
+  - name: ACL4SSR/ACL4SSR
+    repo: https://github.com/ACL4SSR/ACL4SSR
+    license: CC-BY-SA-4.0
+    base: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/
+    files:
+      direct-cn:
+        - ChinaDomain.list
+        - GoogleCN.list
+        - Ruleset/SteamCN.list
+        - Ruleset/PublicDirectCDN.list
+        - Ruleset/AccelerateDirectSites.list
+        - Download.list
+      proxy: [ProxyMedia.list, ProxyLite.list]
+      geolocation-not-cn: [ProxyGFWlist.list]
+      cn-ip: [ChinaCompanyIp.list, ChinaIp.list, ChinaIpV6.list]
+
+  - name: DustinWin/ruleset_geodata mihomo-ruleset release
+    repo: https://github.com/DustinWin/ruleset_geodata
+    license: GPL-3.0
+    base: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/
+    files:
+      direct-cn: [cn.list, apple-cn.list, microsoft-cn.list, games-cn.list, google-cn.list, bilibili.list, applications.list]
+      proxy: [proxy.list, media.list, youtube.list, tiktok.list, spotify.list, disney.list, appletv.list]
+      geolocation-not-cn: [gfw.list, tld-proxy.list]
+      fake-ip-filter: [fakeip-filter.list]
+      cn-ip: [cnip.list]
+      proxy-ip: [netflixip.list, telegramip.list]
+
+  - name: felixonmars/dnsmasq-china-list
+    repo: https://github.com/felixonmars/dnsmasq-china-list
+    license: WTFPL
+    base: https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/
+    files:
+      direct-cn: [accelerated-domains.china.conf, apple.china.conf, google.china.conf]
+
+  - name: Accademia/Additional_Rule_For_Clash
+    repo: https://github.com/Accademia/Additional_Rule_For_Clash
+    license: MIT
+    base: https://raw.githubusercontent.com/Accademia/Additional_Rule_For_Clash/main/
+    files:
+      ai:
+        - Gemini/Gemini_Domain.yaml
+        - Grok/Grok_Domain.yaml
+        - Copilot/Copilot_Domain.yaml
+        - AppleAI/AppleAI_Domain.yaml
+
+  - name: VirgilClyne/GetSomeFries ASN.China
+    repo: https://github.com/VirgilClyne/GetSomeFries
+    license: GPL-3.0
+    base: https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/
+    files:
+      asn-china: [ASN.China.yaml]
+
+  - name: Kwisma/ASN-List CN
+    repo: https://github.com/Kwisma/ASN-List
+    license: GPL-3.0
+    base: https://raw.githubusercontent.com/Kwisma/ASN-List/main/country/CN/
+    files:
+      asn-china: [CN_ASN_No_Resolve.yaml]
+
+  # --- No explicit license upstream; referenced with attribution in README ---
+  - name: HotKids/Rules
+    repo: https://github.com/HotKids/Rules
+    license: none stated
+    base: https://raw.githubusercontent.com/HotKids/Rules/master/Clash/RuleSet/
+    files:
+      ai: [GenAI.yaml, OpenAI.yaml, Gemini.yaml, xAI.yaml, Apple%20Intelligence.yaml]
+      direct-cn: [Apple%20CN.yaml, Bilibili.yaml, CNTV.yaml]
+      proxy: [Finance.yaml, Crypto.yaml, PayPal.yaml, Streaming.yaml, Telegram.yaml, YouTube.yaml, Netflix.yaml, Microsoft.yaml, Google.yaml]
+
+  - name: kenzok8/ruleset
+    repo: https://github.com/kenzok8/ruleset
+    license: none stated
+    base: https://raw.githubusercontent.com/kenzok8/ruleset/main/rule/
+    files:
+      ai: [AI.list, Claude.list]
+      direct-cn: [Direct.list]
+      proxy: [ProxyLite.list, ApplePush.list]
+      fake-ip-filter: [FakeIPFilter-CN.list, FakeIPFilter-NotCN.list]
+
+  - name: Giveupmoon/Clash_Rules_Yaml
+    repo: https://github.com/Giveupmoon/Clash_Rules_Yaml
+    license: none stated
+    base: https://raw.githubusercontent.com/Giveupmoon/Clash_Rules_Yaml/main/Rules/
+    files:
+      proxy: [Giveup_Proxy.yaml]
+
+  - name: LM-Firefly/Rules
+    repo: https://github.com/LM-Firefly/Rules
+    license: none stated
+    base: https://raw.githubusercontent.com/LM-Firefly/Rules/master/
+    files:
+      direct-cn: [Domestic.list, CCC-CN.list]
+      proxy: [GlobalMedia.list, PROXY.list, Microsoft.list]
+      cn-ip: [CN-IP.list]

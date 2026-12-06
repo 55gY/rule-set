@@ -1,0 +1,23 @@
+# Hand additions, merged after upstream sources.
+# Domain entries use mihomo domain-set syntax: exact, +.suffix, *.wildcard.
+ai:
+  - muse.ai
+  - +.muse.ai
+direct-cn:
+  - +.bilibili.com
+  - +.gitee.com
+  - +.kimi.com
+  - +.moonshot.cn
+  - +.deepseek.com
+  - +.raw.kkgithub.com
+  - raw.kkgithub.com
+proxy: []
+geolocation-not-cn: []
+fake-ip-filter:
+  - +.lan
+  - +.local
+  - +.home.arpa
+  - +.ntp.org
+  - time.*.com
+  - time.*.apple.com
+  - ntp.*.com
