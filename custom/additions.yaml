@@ -11,6 +11,10 @@ direct-cn:
   - +.deepseek.com
   - +.raw.kkgithub.com
   - raw.kkgithub.com
+  # China-reachable Google endpoints (exact, kept under proxy suffixes)
+  - fonts.googleapis.com
+  - fonts.gstatic.com
+  - ajax.googleapis.com
 proxy: []
 geolocation-not-cn: []
 fake-ip-filter:

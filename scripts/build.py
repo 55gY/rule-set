@@ -320,15 +320,9 @@ def main():
                 print(f"{target:20s} {src['name']} {fname}: "
                       f"domain={stats['domain']} ip={stats['ip']} asn={stats['asn']} dropped={stats['dropped']}")
 
-    # Exclusions first, additions last: an addition can carve an exception
-    # back out of an excluded suffix.
+    # Exclusions first; additions are applied after priority subtraction.
     for target, entries in exclusions.items():
         domains[target].apply_exclusions(entries or [])
-    for target, entries in additions.items():
-        for entry in entries or []:
-            kind, d = parse_domain_entry(entry)
-            if d:
-                domains[target].add(kind, d)
 
     # Priority subtraction.
     removed = {}
@@ -337,6 +331,13 @@ def main():
     removed["direct-cn-suffix-minus-proxy"] = domains["direct-cn"].subtract(domains["proxy"], keep_exact=True)
     removed["geolocation-minus-proxy"] = domains["geolocation-not-cn"].subtract(domains["proxy"])
     removed["geolocation-minus-direct"] = domains["geolocation-not-cn"].subtract(domains["direct-cn"])
+    # Hand additions are intentional exceptions: apply after subtraction so
+    # exact endpoints survive under broader ai/proxy suffixes.
+    for target, entries in additions.items():
+        for entry in entries or []:
+            kind, d = parse_domain_entry(entry)
+            if d:
+                domains[target].add(kind, d)
     for target in DOMAIN_TARGETS:
         domains[target].prune()
 

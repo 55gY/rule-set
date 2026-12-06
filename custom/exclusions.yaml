@@ -38,6 +38,10 @@ ai:
   - static.cloudflareinsights.com
   - +.sso.amazonaws.com
   - www.bingapis.com
+  - +.fonts.gstatic.com
+  - +.maps.gstatic.com
+  - +.ssl.gstatic.com
+  - +.www.gstatic.com
 direct-cn:
   # generic TLDs swept in by direct sources; not China-only
   - +.top
