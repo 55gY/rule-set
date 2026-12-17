@@ -131,16 +131,11 @@ sources:
     files:
       private-ip: [private.list]
       cn-ip: [cn.list]
+      # 2026-12-17 上游删除了 youtube/spotify/twitch/ecommerce/games/proxy 的 ipcidr 文件, 只保留仍存在的
       proxy-ip:
         - google.list
         - netflix.list
-        - youtube.list
-        - spotify.list
-        - twitch.list
         - socialmedia.list
-        - ecommerce.list
-        - games.list
-        - proxy.list
 
   - name: VPSDance/ai-proxy-rules
     repo: https://github.com/VPSDance/ai-proxy-rules
