@@ -27,6 +27,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
 
@@ -175,18 +176,37 @@ def parse_domain_entry(entry):
     return (kind, d) if d else (None, None)
 
 
-def fetch(url, retries=3):
+TRANSIENT_HTTP = {408, 429, 500, 502, 503, 504}
+
+
+def fetch(url, retries=5):
+    """Fetch one upstream file.
+
+    Transient failures (5xx/408/429, timeout, connection reset) retry with
+    long exponential backoff so a brief raw.githubusercontent.com overload
+    (e.g. 503 Backend.max_conn) does not kill the daily build.  Permanent
+    HTTP errors such as 404 (upstream deleted the file) fail fast; either
+    way the whole build aborts rather than publishing a partial result.
+    """
     last = None
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "55gY-rule-set-builder"})
             with urllib.request.urlopen(req, timeout=120) as resp:
                 if resp.status != 200:
-                    raise OSError(f"HTTP {resp.status}")
+                    raise urllib.error.HTTPError(url, resp.status, resp.reason, resp.headers, None)
                 return resp.read().decode("utf-8", "replace")
-        except Exception as exc:  # noqa: BLE001 - re-raised after retries
+        except urllib.error.HTTPError as exc:
+            if exc.code not in TRANSIENT_HTTP:
+                raise SystemExit(f"FETCH FAILED {url}: {exc}") from exc
             last = exc
-            time.sleep(2 * (attempt + 1))
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
+            last = exc
+        if attempt + 1 < retries:
+            delay = 5 * (2 ** attempt)  # 5, 10, 20, 40s
+            print(f"fetch retry {attempt + 1}/{retries - 1} in {delay}s: {url} ({last})",
+                  file=sys.stderr)
+            time.sleep(delay)
     raise SystemExit(f"FETCH FAILED {url}: {last}")
 
 
